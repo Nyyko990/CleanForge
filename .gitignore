@@ -1,0 +1,55 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Compilados
+*.class
+*.jar
+*.war
+*.ear
+
+# jlink / jpackage output
+runtime-image/
+dist/
+*.msi
+*.exe
+*.dmg
+*.pkg
+*.deb
+*.rpm
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# IntelliJ (por si alguna vez lo abrís ahí)
+.idea/
+*.iml
+*.iws
+
+# Logs
+*.log
+logs/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+.Trash-*
+
+# Configuración local / secretos
+.env
+*.local.properties
+
+# Claude Code (metodología de desarrollo - no público)
+.claude/
+CLAUDE.md
+.claude.json
+.mcp.json

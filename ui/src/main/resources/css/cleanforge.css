@@ -1,0 +1,407 @@
+/* CleanForge - sistema de diseño. Reemplaza a Modena por completo.
+   Los tokens de abajo son la copia CSS de com.cleanforge.ui.theme.Tokens:
+   si cambias uno aca, cambialo alla tambien. Nunca hardcodear un hex fuera de este bloque. */
+
+.root {
+    /* superficies y texto */
+    -cf-bg:             #14120F;
+    -cf-surface:        #1F1B17;
+    -cf-surface-raised: #2A241E;
+    -cf-border:         #3A322A;
+    -cf-text:           #F2EAE0;
+    -cf-text-dim:       #A89484;
+
+    /* marca */
+    -cf-ember:        #E8622B;
+    -cf-ember-bright: #F5813F;
+    -cf-rust:         #B5432A;
+
+    /* semantico: danger SOLO para acciones destructivas */
+    -cf-danger: #D64545;
+
+    /* escala de calor: severidad / urgencia / impacto */
+    -cf-heat-low:  #E8B923;
+    -cf-heat-mid:  #E8622B;
+    -cf-heat-high: #D6392E;
+
+    -fx-background-color: -cf-bg;
+    -fx-font-family: "Inter", "Segoe UI", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -cf-text;
+}
+
+/* Inter para interfaz, JetBrains Mono para todo lo numerico / de datos.
+   La pareja es deliberada: los numeros tabulan y las tablas no bailan. */
+.mono {
+    -fx-font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+}
+
+.muted { -fx-text-fill: -cf-text-dim; -fx-font-size: 12.5px; }
+
+/* ---------- rail de navegacion (88px, solo iconos) ---------- */
+
+.rail {
+    -fx-background-color: -cf-surface;
+    -fx-border-color: transparent -cf-border transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 24 20 24 20;
+    -fx-min-width: 88;
+    -fx-pref-width: 88;
+    -fx-max-width: 88;
+    -fx-spacing: 12;
+}
+
+.logo-mark {
+    -fx-background-color: -cf-rust;
+    -fx-background-radius: 12;
+    -fx-min-width: 48;  -fx-pref-width: 48;  -fx-max-width: 48;
+    -fx-min-height: 48; -fx-pref-height: 48; -fx-max-height: 48;
+    -fx-alignment: center;
+}
+
+.logo-mark .label {
+    -fx-text-fill: #F2EAE0;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+/* chip inactivo: superficie elevada + texto secundario */
+.button.nav-chip {
+    -fx-background-color: -cf-surface-raised;
+    -fx-background-radius: 10;
+    -fx-text-fill: -cf-text-dim;
+    -fx-min-width: 48;  -fx-pref-width: 48;  -fx-max-width: 48;
+    -fx-min-height: 40; -fx-pref-height: 40; -fx-max-height: 40;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+}
+
+.button.nav-chip:hover {
+    -fx-background-color: derive(-cf-surface-raised, 18%);
+    -fx-text-fill: -cf-text;
+}
+
+/* chip activo: fondo ember con texto oscuro, que es el contraste que pide el diseño */
+.button.nav-chip.active {
+    -fx-background-color: -cf-ember;
+    -fx-text-fill: #14120F;
+}
+
+.button.nav-chip.active:hover { -fx-background-color: -cf-ember-bright; }
+
+.rail-caption {
+    -fx-text-fill: -cf-text-dim;
+    -fx-font-size: 9px;
+}
+
+/* ---------- contenido ---------- */
+
+.content {
+    -fx-padding: 32;
+    -fx-background-color: -cf-bg;
+}
+
+.app-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cf-text;
+}
+
+.app-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -cf-text-dim;
+}
+
+.view-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cf-text;
+}
+
+.view-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -cf-text-dim;
+    -fx-padding: 3 0 0 0;
+}
+
+.card-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cf-text;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cf-text;
+    -fx-padding: 4 0 8 0;
+}
+
+/* ---------- tarjetas ---------- */
+
+.card {
+    -fx-background-color: -cf-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 24;
+}
+
+.metric-card {
+    -fx-background-color: -cf-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 16 20 16 20;
+    -fx-min-width: 100;
+}
+
+.metric-label {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -cf-text-dim;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 6 0;
+}
+
+.metric-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cf-text;
+}
+
+.metric-note {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -cf-text-dim;
+    -fx-padding: 6 0 0 0;
+}
+
+/* la nota puede llevar nivel de calor cuando comunica urgencia real */
+.metric-note.heat-low  { -fx-text-fill: -cf-heat-low; }
+.metric-note.heat-mid  { -fx-text-fill: -cf-heat-mid; }
+.metric-note.heat-high { -fx-text-fill: -cf-heat-high; -fx-font-weight: bold; }
+
+/* ---------- escala de calor (texto y puntos) ---------- */
+
+.heat-low  { -fx-text-fill: -cf-heat-low; }
+.heat-mid  { -fx-text-fill: -cf-heat-mid; }
+.heat-high { -fx-text-fill: -cf-heat-high; }
+
+.heat-dot-low  { -fx-fill: -cf-heat-low; }
+.heat-dot-mid  { -fx-fill: -cf-heat-mid; }
+.heat-dot-high { -fx-fill: -cf-heat-high; }
+
+.priority-label { -fx-font-size: 12.5px; }
+
+/* ---------- barra segmentada + leyenda ---------- */
+
+.segmented-track {
+    -fx-background-color: -cf-surface-raised;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.legend-label { -fx-font-size: 12.5px; -fx-text-fill: -cf-text; }
+.legend-value { -fx-font-size: 12.5px; -fx-text-fill: -cf-text-dim; }
+
+/* ---------- ranking de impacto ---------- */
+
+.impact-track {
+    -fx-background-color: -cf-surface-raised;
+    -fx-background-radius: 5;
+}
+
+.impact-name  { -fx-font-size: 12.5px; -fx-text-fill: -cf-text; }
+.impact-value { -fx-font-size: 12.5px; -fx-text-fill: -cf-text-dim; }
+
+/* ---------- botones ---------- */
+
+.button {
+    -fx-background-color: -cf-surface-raised;
+    -fx-text-fill: -cf-text;
+    -fx-background-radius: 8;
+    -fx-padding: 10 18 10 18;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+.button:hover { -fx-background-color: derive(-cf-surface-raised, 16%); }
+.button:disabled { -fx-opacity: 0.4; }
+
+/* primario: ember con texto oscuro y radio chico (no pastilla) */
+.button.primary {
+    -fx-background-color: -cf-ember;
+    -fx-text-fill: #14120F;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 12 20 12 20;
+}
+.button.primary:hover { -fx-background-color: -cf-ember-bright; }
+
+/* danger: exclusivo de acciones destructivas */
+.button.danger {
+    -fx-background-color: -cf-danger;
+    -fx-text-fill: #F2EAE0;
+    -fx-font-weight: bold;
+}
+.button.danger:hover { -fx-background-color: derive(-cf-danger, -12%); }
+
+.button.ghost {
+    -fx-background-color: transparent;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: -cf-text-dim;
+}
+.button.ghost:hover { -fx-text-fill: -cf-text; -fx-border-color: -cf-ember; }
+
+/* ---------- tabla ---------- */
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -cf-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 8 12 8;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -cf-text-dim;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: -cf-text;
+    -fx-border-color: transparent;
+    -fx-padding: 10 8 10 8;
+    -fx-font-size: 12.5px;
+}
+
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 2 0 2 0;
+}
+
+.table-row-cell:hover    { -fx-background-color: -cf-surface-raised; }
+.table-row-cell:selected { -fx-background-color: derive(-cf-ember, -62%); }
+.table-view .placeholder .label { -fx-text-fill: -cf-text-dim; }
+.table-view:focused { -fx-background-color: transparent; }
+
+/* ---------- checkbox ---------- */
+
+.check-box .box {
+    -fx-background-color: transparent;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 3;
+}
+.check-box:selected .box { -fx-background-color: -cf-ember; -fx-border-color: -cf-ember; }
+.check-box:selected .mark { -fx-background-color: #14120F; }
+.check-box .text { -fx-fill: -cf-text; }
+
+/* ---------- barra de progreso ---------- */
+
+.progress-bar { -fx-accent: -cf-ember; }
+.progress-bar > .track { -fx-background-color: -cf-surface-raised; -fx-background-radius: 5; }
+.progress-bar > .bar   { -fx-background-radius: 5; }
+
+/* ---------- estado / banners ---------- */
+
+.status-bar {
+    -fx-background-color: -cf-surface;
+    -fx-border-color: -cf-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 9 20 9 20;
+}
+
+.status-text { -fx-text-fill: -cf-text-dim; -fx-font-size: 12px; }
+
+/* Los banners usan la escala de calor segun lo que realmente comunican:
+   simulacion = aviso leve (bajo), modo real = riesgo alto. */
+.banner-dryrun {
+    -fx-background-color: derive(#E8B923, -70%);
+    -fx-border-color: -cf-heat-low;
+    -fx-border-width: 0 0 0 3;
+    -fx-padding: 12 16 12 16;
+    -fx-background-radius: 8;
+}
+.banner-dryrun .label { -fx-text-fill: -cf-heat-low; -fx-font-size: 12px; }
+
+.banner-active {
+    -fx-background-color: derive(#D6392E, -70%);
+    -fx-border-color: -cf-heat-high;
+    -fx-border-width: 0 0 0 3;
+    -fx-padding: 12 16 12 16;
+    -fx-background-radius: 8;
+}
+.banner-active .label { -fx-text-fill: -cf-heat-high; -fx-font-size: 12px; -fx-font-weight: bold; }
+
+/* ---------- scroll ---------- */
+
+.scroll-pane { -fx-background-color: transparent; -fx-background: transparent; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: -cf-border; -fx-background-radius: 5; }
+.scroll-bar .thumb:hover { -fx-background-color: -cf-text-dim; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-opacity: 0; -fx-padding: 0; }
+
+/* ---------- dialogos ---------- */
+
+.dialog-pane { -fx-background-color: -cf-surface; }
+.dialog-pane .header-panel { -fx-background-color: -cf-surface-raised; }
+.dialog-pane .header-panel .label { -fx-text-fill: -cf-text; -fx-font-size: 15px; -fx-font-weight: bold; }
+.dialog-pane .content.label { -fx-text-fill: -cf-text; -fx-font-size: 13px; }
+.dialog-pane .label { -fx-text-fill: -cf-text; }
+
+/* ---------- combo / spinner / area ---------- */
+
+.combo-box, .spinner {
+    -fx-background-color: -cf-surface-raised;
+    -fx-background-radius: 8;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 8;
+}
+.combo-box .list-cell { -fx-text-fill: -cf-text; -fx-background-color: transparent; }
+.combo-box-popup .list-view { -fx-background-color: -cf-surface-raised; -fx-border-color: -cf-border; }
+.combo-box-popup .list-cell:hover { -fx-background-color: -cf-ember; -fx-text-fill: #14120F; }
+.spinner .text-field { -fx-background-color: transparent; -fx-text-fill: -cf-text; }
+
+.text-area {
+    -fx-background-color: -cf-surface-raised;
+    -fx-background-radius: 8;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 8;
+}
+.text-area .content { -fx-background-color: -cf-surface-raised; }
+.text-area, .text-area .text {
+    -fx-text-fill: -cf-text-dim;
+    -fx-font-family: "JetBrains Mono", "Consolas", monospace;
+    -fx-font-size: 11.5px;
+}
+
+.tooltip {
+    -fx-background-color: -cf-surface-raised;
+    -fx-text-fill: -cf-text;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 12px;
+}
